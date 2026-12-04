@@ -1,0 +1,7 @@
+Model,Test Accuracy (%),Precision (%),Recall (%),F1-Score (%),5-Fold CV Mean (%),5-Fold CV Std (%)
+Random Forest,99.55,99.57,99.55,99.55,99.55,0.32
+Gaussian Naive Bayes,99.55,99.59,99.55,99.54,99.45,0.18
+Decision Tree,97.95,98.06,97.95,97.94,98.77,0.68
+SVM (RBF Kernel),98.41,98.56,98.41,98.4,98.36,0.44
+KNN (k=5),97.95,98.04,97.95,97.93,97.14,0.68
+Logistic Regression,97.27,97.4,97.27,97.25,97.09,0.22
