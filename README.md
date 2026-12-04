@@ -1,36 +1,52 @@
-# Crop Recommendation Expert System
+# 🌱 Smart Crop Recommendation System
 
 ## Overview
-This project is a Machine Learning-based expert system designed to recommend the optimal crop for cultivation based on specific soil and environmental parameters. By analyzing key agricultural data, the predictive model assists in precision farming and yield optimization.
+This system uses a **Random Forest ML model (99.55% Accuracy)** to recommend the best crop based on soil and weather conditions[cite: 1].
 
 ## Project Structure
-The application architecture is modularized into three core Python scripts for clean execution and maintainability:
+- `app1.py`: The Streamlit web application with two tabs (**Crop Recommender** and **ML Model Analytics**)[cite: 1].
+- `Model_Analysis.ipynb`: Jupyter Notebook that loads the dataset, benchmarks 6 classification models using Stratified 80/20 splitting and 5-Fold Cross Validation, saves `model_comparison.csv`, generates `confusion_matrix.png`, and exports `crop_model.pkl`[cite: 1, 4].
+- `crop_model.pkl`: The saved Random Forest model used by `app1.py` to generate crop predictions[cite: 1, 3, 4].
+- `model_comparison.csv`: Benchmark results table comparing all 6 evaluated algorithms[cite: 1, 4].
+- `confusion_matrix.png`: Random Forest confusion matrix (99.55% Test Accuracy)[cite: 1, 2].
+- `Crop_recommendation.csv`: The dataset containing 2,200 samples across 22 crops used for training and calculating ideal soil averages[cite: 1, 4].
 
-* `train_model.py`: Handles data ingestion, preprocessing, and the training of the machine learning model using the historical dataset. 
-* `predict_crop.py`: Contains the core prediction logic, loading the trained model and processing new input parameters to output a recommendation.
-* `app.py`: The main Streamlit web application interface that bridges the predictive logic with user inputs, allowing for a seamless, interactive user experience.
-* `Crop_recommendation.csv`: The foundational dataset containing the soil and climate metrics used to train the algorithm.
+## Features in `app1.py`
+### 1. Crop Recommender Tab
+- **Top-3 Suitable Crops:** Displays the top recommended crop along with confidence percentages for up to the top 3 suitable crops[cite: 1].
+- **Soil Gap Analysis:** Compares your entered Nitrogen (N), Phosphorous (P), Potassium (K), and Soil pH against the ideal average for the recommended crop and calculates the difference[cite: 1].
 
-## Environmental Parameters Analyzed
-The model processes the following features to determine the best crop classification:
-* **Soil Nutrients:** Nitrogen (N), Phosphorus (P), and Potassium (K) ratios.
-* **Climate Metrics:** Temperature and Relative Humidity.
-* **Soil Chemistry:** pH levels.
-* **Water Availability:** Rainfall measurements.
+### 2. ML Model Analytics Tab
+- **Model Comparison Table:** Displays the benchmark metrics loaded from `model_comparison.csv`[cite: 1].
+- **Model Evaluation:** Displays the saved `confusion_matrix.png`[cite: 1].
+
+## Parameters Analyzed
+- **Soil Metrics:** Nitrogen (N) `[kg/ha]`, Phosphorous (P) `[kg/ha]`, Potassium (K) `[kg/ha]`, and Soil pH[cite: 1].
+- **Weather Metrics:** Temperature (`°C`), Humidity (`%`), and Rainfall (`mm`)[cite: 1].
+
+## Model Comparison Results
+| Model | Test Accuracy (%) | Precision (%) | Recall (%) | F1-Score (%) | 5-Fold CV Mean (%) | 5-Fold CV Std (%) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Random Forest | 99.55 | 99.57 | 99.55 | 99.55 | 99.55 | 0.32 |
+| Gaussian Naive Bayes | 99.55 | 99.59 | 99.55 | 99.54 | 99.45 | 0.18 |
+| Decision Tree | 97.95 | 98.06 | 97.95 | 97.94 | 98.77 | 0.68 |
+| SVM (RBF Kernel) | 98.41 | 98.56 | 98.41 | 98.40 | 98.36 | 0.44 |
+| KNN (k=5) | 97.95 | 98.04 | 97.95 | 97.93 | 97.14 | 0.68 |
+| Logistic Regression | 97.27 | 97.40 | 97.27 | 97.25 | 97.09 | 0.22 |[cite: 4]
 
 ## Installation & Execution
 
 ### 1. Prerequisites
-Ensure you have Python installed on your system. You will need standard data science libraries and Streamlit to run the application. Install them via pip:
+Install the required Python libraries:
 
-    pip install pandas numpy scikit-learn streamlit
+    pip install streamlit pandas numpy scikit-learn matplotlib seaborn
 
-### 2. Training the Model
-Before running the application, you must train the machine learning model using the provided dataset. Execute the training script in your terminal:
+### 2. Run the Notebook (Optional)
+To regenerate `model_comparison.csv`, `confusion_matrix.png`, and `crop_model.pkl`, run all cells in[cite: 4]:
 
-    python train_model.py
+    Model_Analysis.ipynb
 
-### 3. Launching the System
-Once the model is trained, start the local web application:
+### 3. Launch the Streamlit App
+Run the web application:
 
-    streamlit run app.py
+    streamlit run app1.py
