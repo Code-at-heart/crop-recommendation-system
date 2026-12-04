@@ -4,14 +4,14 @@
 This system uses a **Random Forest ML model (99.55% Accuracy)** to recommend the best crop based on soil and weather conditions.
 
 ## Project Structure
-- `app1.py`: The Streamlit web application with two tabs (**Crop Recommender** and **ML Model Analytics**).
+- `app.py`: The Streamlit web application with two tabs (**Crop Recommender** and **ML Model Analytics**).
 - `Model_Analysis.ipynb`: Jupyter Notebook that loads the dataset, benchmarks 6 classification models using Stratified 80/20 splitting and 5-Fold Cross Validation, saves `model_comparison.csv`, generates `confusion_matrix.png`, and exports `crop_model.pkl`.
-- `crop_model.pkl`: The saved Random Forest model used by `app1.py` to generate crop predictions.
+- `crop_model.pkl`: The saved Random Forest model used by `app.py` to generate crop predictions.
 - `model_comparison.csv`: Benchmark results table comparing all 6 evaluated algorithms.
 - `confusion_matrix.png`: Random Forest confusion matrix (99.55% Test Accuracy).
 - `Crop_recommendation.csv`: The dataset containing 2,200 samples across 22 crops used for training and calculating ideal soil averages.
 
-## Features in `app1.py`
+## Features in `app.py`
 ### 1. Crop Recommender Tab
 - **Top-3 Suitable Crops:** Displays the top recommended crop along with confidence percentages for up to the top 3 suitable crops.
 - **Soil Gap Analysis:** Compares your entered Nitrogen (N), Phosphorous (P), Potassium (K), and Soil pH against the ideal average for the recommended crop and calculates the difference.
@@ -34,12 +34,15 @@ This system uses a **Random Forest ML model (99.55% Accuracy)** to recommend the
 | KNN (k=5) | 97.95 | 98.04 | 97.95 | 97.93 | 97.14 | 0.68 |
 | Logistic Regression | 97.27 | 97.40 | 97.27 | 97.25 | 97.09 | 0.22 |
 
+## Model Evaluation
+![Confusion Matrix](confusion_matrix.png)
+
 ## Installation & Execution
 
 ### 1. Prerequisites
 Install the required Python libraries:
 
-    pip install streamlit pandas numpy scikit-learn matplotlib seaborn
+   pip install -r requirements.txt
 
 ### 2. Run the Notebook (Optional)
 To regenerate `model_comparison.csv`, `confusion_matrix.png`, and `crop_model.pkl`, run all cells in:
